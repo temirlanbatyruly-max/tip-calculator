@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./images/favicon-32x32.png">
+  <title>Frontend Mentor | Tip calculator app</title>
+</head>
+<body style="font-family: sans-serif; min-height: 95vh; display: flex; flex-direction: column; justify-content: center; align-items: center; background-color: rgb(196, 228, 231);">
+  <h1 style="text-transform: uppercase; font-family: serif; color: rgb(121, 142, 143); font-size: 30px; letter-spacing: 1em;">Splitter</h1>
+  <div style="display: flex; flex-direction: row; align-items: stretch; justify-content: space-between; background-color: white; padding: 20px; border-radius: 15px; gap: 30px; width: 800px;">
+    <div style="display: flex; flex-direction: column; width: 100%">
+      <p style="color: rgb(121, 142, 143);">Bill</p>
+      <input type="text" placeholder="0" class="num1" style="text-align: right; color: rgb(121, 142, 143); padding: 10px; font-size: 20px; border-radius: 5px; border: none; background-color: rgb(243, 248, 251);">
+      <div style="display: flex; flex-direction: column; gap: 10px;">
+        <p style="color: rgb(121, 142, 143);">Select Tip %</p>
+        <div style="display: flex; flex-direction: row; gap: 10px;">
+          <div class="first" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(0, 71, 75); color: white; border-radius: 5px; font-weight: 600; font-size: 20px;">5%</div>
+          <div class="second" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(0, 71, 75); color: white; border-radius: 5px; font-weight: 600; font-size: 20px;">10%</div>
+          <div class="third" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(0, 71, 75); color: white; border-radius: 5px; font-weight: 600; font-size: 20px;">15%</div>
+        </div>
+        <div style="display: flex; flex-direction: row; gap: 10px;">
+          <div class="fourth" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(0, 71, 75); color: white; border-radius: 5px; font-weight: 600; font-size: 20px;">25%</div>
+          <div class="fifth" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(0, 71, 75); color: white; border-radius: 5px; font-weight: 600; font-size: 20px;">50%</div>
+          <div class="sixth" style="display: flex; justify-content: center; align-items: center; padding: 15px; width: 100%; background-color: rgb(243, 248, 251); color: rgb(0, 71, 75); border-radius: 5px; font-weight: 600; font-size: 20px;">Custom</div>
+        </div>
+      </div>
+      <p style="color: rgb(121, 142, 143);">Number of People</p>
+      <input type="text" placeholder="0" class="num2" style="text-align: right; color: rgb(121, 142, 143); padding: 10px; font-size: 20px; border-radius: 5px; border: none; background-color: rgb(243, 248, 251);">
+    </div>
+    <div style="display: flex; flex-direction: column; background-color: rgb(0, 71, 75); border-radius: 10px; padding: 20px; justify-content: space-between; width: 100%;">
+      <div style="display: flex; flex-direction: row; justify-content: space-between;">
+        <div style="display: flex; flex-direction: column; font-family: serif;">
+          <h4 style="color: white; font-weight: 500;">Tip Amount</h4>
+          <p style="color: rgb(255, 255, 255, 0.3)">/ person</p>
+        </div>
+        <h1 class="tip-amount" style="color: rgb(39, 192, 172);">$0.00</h1>
+      </div>
+      <div style="display: flex; flex-direction: row; justify-content: space-between">
+        <div style="display: flex; flex-direction: column; font-family: serif;">
+          <h4 style="color: white; font-weight: 500;">Total</h4>
+          <p style="color: rgb(255, 255, 255, 0.3)">/ person</p>
+        </div>
+        <h1 class="total" style="color: rgb(39, 192, 172);">$0.00</h1>
+      </div>
+      <button class="reset" style="border: none; border-radius: 5px;
+      width: 100%; height: 40px; background-color: white; color: rgb(13, 104, 109); font-family: sans-serif; font-weight: 600; text-transform: uppercase;">Reset</button>
+    </div>
+  </div>
+  <script>
+    const num1 = document.querySelector('.num1')
+    const num2 = document.querySelector('.num2')
+    const first = document.querySelector('.first')
+    const second = document.querySelector('.second')
+    const third = document.querySelector('.third')
+    const fourth = document.querySelector('.fourth')
+    const fifth = document.querySelector('.fifth')
+    const sixth = document.querySelector('.sixth')
+    const tipAmount = document.querySelector('.tip-amount')
+    const total = document.querySelector('.total')
+    const reset = document.querySelector('.reset')
+
+    function resetTips() {
+      first.style.backgroundColor = 'rgb(0, 71, 75)';
+      second.style.backgroundColor = 'rgb(0, 71, 75)';
+      third.style.backgroundColor = 'rgb(0, 71, 75)';
+      fourth.style.backgroundColor = 'rgb(0, 71, 75)';
+      fifth.style.backgroundColor = 'rgb(0, 71, 75)';
+    }
+
+    function resetAll() {
+      num1.value = '';
+      num2.value = '';
+      tipAmount.textContent = '$0.00';
+      total.textContent = '$0.00';
+      first.style.backgroundColor = 'rgb(0, 71, 75)';
+      second.style.backgroundColor = 'rgb(0, 71, 75)';
+      third.style.backgroundColor = 'rgb(0, 71, 75)';
+      fourth.style.backgroundColor = 'rgb(0, 71, 75)';
+      fifth.style.backgroundColor = 'rgb(0, 71, 75)';
+    }
+
+    reset.addEventListener('click', function() {
+      resetAll();
+    })
+
+    first.addEventListener('click', function() {
+      resetTips();
+      totalForEachPerson = parseInt(num1.value)*(0.05);
+      tipAmo = totalForEachPerson/parseFloat(num2.value);
+      tipAmount.innerHTML = `$${tipAmo}`;
+      total.innerHTML = `$${totalForEachPerson}`;
+      first.style.backgroundColor = 'rgb(38, 194, 173)';
+    })
+
+    second.addEventListener('click', function() {
+      resetTips();
+      totalForEachPerson = parseInt(num1.value)*(0.10);
+      tipAmo = totalForEachPerson/parseFloat(num2.value);
+      tipAmount.innerHTML = `$${tipAmo}`;
+      total.innerHTML = `$${totalForEachPerson}`;
+      second.style.backgroundColor = 'rgb(38, 194, 173)';
+    })
+
+    third.addEventListener('click', function() {
+      resetTips();
+      totalForEachPerson = parseInt(num1.value)*(0.15);
+      tipAmo = totalForEachPerson/parseFloat(num2.value);
+      tipAmount.innerHTML = `$${tipAmo}`;
+      total.innerHTML = `$${totalForEachPerson}`;
+      third.style.backgroundColor = 'rgb(38, 194, 173)';
+    })
+
+    fourth.addEventListener('click', function() {
+      resetTips();
+      totalForEachPerson = parseInt(num1.value)*(0.25);
+      tipAmo = totalForEachPerson/parseFloat(num2.value);
+      tipAmount.innerHTML = `$${tipAmo}`;
+      total.innerHTML = `$${totalForEachPerson}`;
+      fourth.style.backgroundColor = 'rgb(38, 194, 173)';
+    })
+
+    fifth.addEventListener('click', function() {
+      resetTips();
+      totalForEachPerson = parseInt(num1.value)*(0.5);
+      tipAmo = totalForEachPerson/parseFloat(num2.value);
+      tipAmount.innerHTML = `$${tipAmo}`;
+      total.innerHTML = `$${totalForEachPerson}`;
+      fifth.style.backgroundColor = 'rgb(38, 194, 173)';
+    })
+  </script>
+</body>
+</html>
